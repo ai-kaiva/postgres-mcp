@@ -75,6 +75,11 @@ We checked both against version 0.6.2 on PostgreSQL 14: both ran. Kaiva Postgres
   comment.
 - `describe_table`: one table's columns, primary key, unique and foreign keys, the tables that
   reference it, and its indexes.
+- `database_health`: the largest tables and indexes, indexes not used since statistics were last
+  reset, the slowest queries (from `pg_stat_statements`, when it is installed, with their values
+  replaced by placeholders and comments removed), the cache hit rate and the tables with the most
+  dead rows. It runs only fixed SQL from this package, read-only and
+  within the time limit of one `query` call, and lists only tables this login can read.
 
 Resources: each table's columns, as the archived server listed them.
 
@@ -134,6 +139,13 @@ Give the connection URL as the first argument, or set `DATABASE_URL`. TLS settin
   is read. With a superuser login such an object can still read a file on the database server. With
   a login that can only read, PostgreSQL itself refuses (checked: a view over `pg_read_file` reads
   the file as a superuser and is refused as a read-only login).
+- `database_health` lists only statements whose values PostgreSQL replaces with placeholders
+  (`SELECT`, `WITH`, `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `VALUES`, `TABLE`, but not
+  `SELECT ... INTO`), removes their comments and shows any value left in them as `$?`.
+  `pg_stat_statements` itself still holds other statements as typed, values included (checked on
+  PostgreSQL 14: `ALTER ROLE ... PASSWORD`), and a superuser, or a login granted
+  `pg_read_all_stats`, can read them through `query`. Use a login that can only read: it sees
+  only its own statements there.
 - "This machine" means localhost, 127.x, ::1, a Unix socket, `*.localhost` and
   `host.docker.internal` (the Docker host). Anywhere else, Docker Compose service names and private
   network addresses included, a superuser is refused unless `--allow-superuser` is given.
