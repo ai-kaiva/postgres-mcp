@@ -1,6 +1,6 @@
 {
   "name": "@kaiva/postgres-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "A maintained, read-only PostgreSQL MCP server. Drop-in replacement for the archived @modelcontextprotocol/server-postgres.",
   "license": "MIT",
   "type": "module",
@@ -15,16 +15,7 @@
     "pg": "8.23.1",
     "pg-cursor": "2.22.1"
   },
-  "keywords": [
-    "mcp",
-    "model-context-protocol",
-    "postgres",
-    "postgresql",
-    "mcp-server",
-    "read-only",
-    "claude",
-    "cursor"
-  ],
+  "keywords": ["mcp", "model-context-protocol", "postgres", "postgresql", "mcp-server", "read-only", "claude", "cursor", "server-postgres", "modelcontextprotocol", "server-postgres-replacement", "drop-in-replacement", "claude-code", "postgres-mcp"],
   "homepage": "https://kaiv.ai/bridge",
   "author": "Kaiva (https://kaiv.ai)",
   "bugs": {
