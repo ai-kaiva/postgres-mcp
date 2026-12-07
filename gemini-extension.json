@@ -1,6 +1,6 @@
 {
   "name": "kaiva-postgres-mcp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Read-only access to a PostgreSQL database for Gemini CLI: the maintained drop-in replacement for the archived server-postgres. Set the database URL once with: gemini extensions config kaiva-postgres-mcp",
   "settings": [
     {
@@ -13,7 +13,7 @@
   "mcpServers": {
     "postgres": {
       "command": "npx",
-      "args": ["-y", "@kaiva/postgres-mcp@0.1.3"],
+      "args": ["-y", "@kaiva/postgres-mcp@0.1.4"],
       "cwd": "${extensionPath}"
     }
   }

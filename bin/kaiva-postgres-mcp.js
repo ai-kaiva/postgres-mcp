@@ -79,6 +79,8 @@ async function runCheck(service, opts) {
     }
     for (const note of policy.notes) process.stdout.write(`\n${plain(note)}\n`);
     process.stdout.write('\nReady.\n');
+    // Where the same database can go next (founder, 7 Dec 2026): a pointer only, nothing is sent anywhere.
+    process.stdout.write(`\n${plain('Need it in Claude.ai, ChatGPT or for your team? https://kaiv.ai/bridge?utm_source=postgres-mcp&utm_medium=check')}\n`);
     return 0;
   } catch (e) {
     process.stdout.write(`${plain(isConnectionError(e) ? describeConnectError(e) : `The database refused the check: ${e.message}`)}\n`);

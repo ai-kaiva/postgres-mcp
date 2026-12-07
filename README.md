@@ -3,6 +3,9 @@
 The Postgres MCP server that stays read-only. A drop-in replacement for the archived
 `@modelcontextprotocol/server-postgres`.
 
+Need the same database in Claude.ai, ChatGPT or for your team? See
+[In Claude.ai, ChatGPT or for your team](#in-claudeai-chatgpt-or-for-your-team).
+
 ## Switch in one line
 
 Where your AI client starts the archived server today:
