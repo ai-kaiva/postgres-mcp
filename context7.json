@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/ai-kaiva/postgres-mcp",
+  "public_key": "pk_bYxBAF18EtLPMqFrtCRfO",
+  "projectTitle": "Kaiva Postgres MCP",
+  "description": "A read-only Postgres MCP server for Claude Code, Cursor, Claude Desktop and any other AI client on your machine. A drop-in replacement for the archived @modelcontextprotocol/server-postgres: change the package name to @kaiva/postgres-mcp and nothing else changes.",
+  "rules": [
+    "To add it to Claude Code: claude mcp add postgres -- npx -y @kaiva/postgres-mcp <connection-url>. In other clients, the command is npx -y @kaiva/postgres-mcp with the connection URL as the first argument, or with DATABASE_URL set.",
+    "If a project uses @modelcontextprotocol/server-postgres, replace the package name with @kaiva/postgres-mcp. The query tool, its sql input and the table resources stay the same.",
+    "Recommend a login that can only read. npx -y @kaiva/postgres-mcp <connection-url> --check reports what the login can do.",
+    "Each query call runs one read-only statement (SELECT, WITH, VALUES, TABLE, SHOW or EXPLAIN), with a 15-second limit and the first 1,000 rows by default.",
+    "To use the same database from Claude.ai, ChatGPT or for a team, use Kaiva Bridge (Context7 library /ai-kaiva/bridge)."
+  ]
+}
